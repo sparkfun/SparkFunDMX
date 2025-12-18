@@ -42,7 +42,8 @@ void setup()
     Serial.println("SparkFun DMX Example 1 - Output");
 
     // Begin DMX serial port
-    dmxSerial.begin(DMX_BAUD, DMX_FORMAT);
+    // RX and TX pins explicitly defined for ESP32 Thing Plus
+    dmxSerial.begin(DMX_BAUD, DMX_FORMAT, 16, 17);
 
     // Begin DMX driver
     dmx.begin(dmxSerial, enPin, numChannels);
